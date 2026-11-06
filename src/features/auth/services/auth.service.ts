@@ -4,6 +4,8 @@ import type { CurrentUser } from '../schemas/current-user.schema';
 export interface LoginPayload {
   email: string;
   password: string;
+  'cf-turnstile-response'?: string;
+  turnstileToken?: string;
 }
 
 export interface LoginResponse {

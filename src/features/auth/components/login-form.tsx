@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { getErrorMessageKey } from '@/lib/api/error-mapper';
 import type { ApiError } from '@/lib/api/types';
+import { TurnstileWidget, type TurnstileWidgetRef } from '@/components/auth/turnstile-widget';
 import { loginSchema, type LoginInput } from '../schemas/login.schema';
 import { useAdminLogin } from '../hooks/use-admin-login';
 import { CountdownTimer } from './countdown-timer';
@@ -56,6 +57,8 @@ export function LoginForm() {
   const [redirectTo, setRedirectTo] = useState(DEFAULT_REDIRECT);
   const [twoFaToken, setTwoFaToken] = useState<string | undefined>(undefined);
   const [twoFaOpen, setTwoFaOpen] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>('');
+  const turnstileRef = useRef<TurnstileWidgetRef>(null);
 
   const mutation = useAdminLogin();
   const {
@@ -78,16 +81,27 @@ export function LoginForm() {
   const isDisabled = isSubmitting || isLocked;
 
   const onSubmit = handleSubmit((values) => {
-    mutation.mutate(values, {
-      onSuccess: (data) => {
-        if (data.requiresTwoFa === true) {
-          setTwoFaToken(data.tempToken);
-          setTwoFaOpen(true);
-          return;
-        }
-        router.push(redirectTo);
+    mutation.mutate(
+      {
+        ...values,
+        'cf-turnstile-response': turnstileToken,
+        turnstileToken,
       },
-    });
+      {
+        onSuccess: (data) => {
+          if (data.requiresTwoFa === true) {
+            setTwoFaToken(data.tempToken);
+            setTwoFaOpen(true);
+            return;
+          }
+          router.push(redirectTo);
+        },
+        onError: () => {
+          turnstileRef.current?.reset();
+          setTurnstileToken('');
+        },
+      }
+    );
   });
 
   return (
@@ -147,6 +161,13 @@ export function LoginForm() {
           />
           <FieldError errors={[errors.password]} />
         </Field>
+
+        <TurnstileWidget
+          action="admin_login"
+          onVerify={setTurnstileToken}
+          onExpire={() => setTurnstileToken('')}
+          ref={turnstileRef}
+        />
 
         <Button
           type="submit"
