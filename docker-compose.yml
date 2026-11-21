@@ -1,0 +1,27 @@
+services:
+  admin:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME}
+        NEXT_PUBLIC_DEFAULT_LOCALE: ${NEXT_PUBLIC_DEFAULT_LOCALE}
+        NEXT_PUBLIC_ENABLE_2FA: ${NEXT_PUBLIC_ENABLE_2FA}
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+        NEXT_PUBLIC_MINIO_URL: ${NEXT_PUBLIC_MINIO_URL}
+        NEXT_PUBLIC_KAFKA_UI_URL: ${NEXT_PUBLIC_KAFKA_UI_URL}
+        NEXT_PUBLIC_MINIO_CONSOLE_URL: ${NEXT_PUBLIC_MINIO_CONSOLE_URL}
+    image: snapgram/admin:latest
+    container_name: snapgram-admin
+    restart: unless-stopped
+    expose:
+      - '3001'
+    environment:
+      GATEWAY_URL: ${GATEWAY_URL:-http://api-gateway:8080}
+    networks:
+      - infra
+
+networks:
+  infra:
+    external: true
+    name: infra_default

@@ -36,15 +36,22 @@ interface TurnstileWidgetProps {
   className?: string;
 }
 
-const DEFAULT_SITE_KEY = '0x4AAAAAAF2J1BNK89UgmjEo';
-
 export const TurnstileWidget = forwardRef<TurnstileWidgetRef, TurnstileWidgetProps>(
   ({ action, onVerify, onExpire, onError, className = '' }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<string | null>(null);
+    const onVerifyRef = useRef(onVerify);
+    const onExpireRef = useRef(onExpire);
+    const onErrorRef = useRef(onError);
+
+    useEffect(() => {
+      onVerifyRef.current = onVerify;
+      onExpireRef.current = onExpire;
+      onErrorRef.current = onError;
+    });
     const [scriptLoaded, setScriptLoaded] = useState(false);
 
-    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || DEFAULT_SITE_KEY;
+    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!;
 
     useImperativeHandle(ref, () => ({
       reset: () => {
@@ -79,7 +86,9 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetRef, TurnstileWidgetPro
         script.onload = () => setScriptLoaded(true);
         document.head.appendChild(script);
       } else {
-        script.addEventListener('load', () => setScriptLoaded(true));
+        const onLoad = () => setScriptLoaded(true);
+        script.addEventListener('load', onLoad);
+        return () => script?.removeEventListener('load', onLoad);
       }
     }, []);
 
@@ -87,32 +96,16 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetRef, TurnstileWidgetPro
     useEffect(() => {
       if (!scriptLoaded || !containerRef.current || !window.turnstile) return;
 
-      if (widgetIdRef.current) {
-        try {
-          window.turnstile.remove(widgetIdRef.current);
-        } catch {
-          // ignore
-        }
-        widgetIdRef.current = null;
-      }
-
       try {
-        const id = window.turnstile.render(containerRef.current, {
+        widgetIdRef.current = window.turnstile.render(containerRef.current, {
           sitekey: siteKey,
-          action: action,
+          action,
           theme: 'auto',
           size: 'flexible',
-          callback: (token: string) => {
-            onVerify(token);
-          },
-          'expired-callback': () => {
-            onExpire?.();
-          },
-          'error-callback': (err?: unknown) => {
-            onError?.(err);
-          },
+          callback: (token: string) => onVerifyRef.current(token),
+          'expired-callback': () => onExpireRef.current?.(),
+          'error-callback': (err?: unknown) => onErrorRef.current?.(err),
         });
-        widgetIdRef.current = id;
       } catch {
         // ignore render error
       }
@@ -124,10 +117,10 @@ export const TurnstileWidget = forwardRef<TurnstileWidgetRef, TurnstileWidgetPro
           } catch {
             // ignore
           }
-          widgetIdRef.current = null;
         }
+        widgetIdRef.current = null;
       };
-    }, [scriptLoaded, siteKey, action, onVerify, onExpire, onError]);
+    }, [scriptLoaded, siteKey, action]); // không đưa callback vào đây
 
     return (
       <div className={`w-full flex justify-center my-3 ${className}`}>

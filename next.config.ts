@@ -28,6 +28,7 @@ function getMinioPattern(urlStr: string) {
 const minioPattern = getMinioPattern(minioUrlStr);
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   devIndicators: false,
   images: {
     // MinIO object storage (A1: dynamic remotePatterns via env).

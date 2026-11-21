@@ -1,3 +1,4 @@
+import React from 'react';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
 const spy = vi.hoisted(() => ({
@@ -16,6 +17,19 @@ vi.mock('@/i18n/navigation', () => ({
 
 vi.mock('../services/auth.service', () => ({
   loginAdmin: vi.fn(),
+}));
+
+vi.mock('@/components/auth/turnstile-widget', () => ({
+  TurnstileWidget: React.forwardRef(function MockTurnstileWidget(
+    { onVerify }: { onVerify: (token: string) => void },
+    ref: React.ForwardedRef<{ reset: () => void }>
+  ) {
+    React.useImperativeHandle(ref, () => ({ reset: vi.fn() }));
+    React.useEffect(() => {
+      onVerify('test-turnstile-token');
+    }, [onVerify]);
+    return <div data-testid="turnstile-widget" />;
+  }),
 }));
 
 import { renderWithProviders, screen, fireEvent, waitFor } from '@/test-utils/render';

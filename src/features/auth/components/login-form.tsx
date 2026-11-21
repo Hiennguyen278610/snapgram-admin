@@ -78,7 +78,7 @@ export function LoginForm() {
   const apiError = mutation.error as unknown as ApiError | null;
   const isLocked = apiError?.kind === 'locked';
   const isRateLimited = apiError?.kind === 'rateLimit';
-  const isDisabled = isSubmitting || isLocked;
+  const isDisabled = isSubmitting || isLocked || !turnstileToken;
 
   const onSubmit = handleSubmit((values) => {
     mutation.mutate(
