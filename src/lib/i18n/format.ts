@@ -13,12 +13,13 @@ export function formatNumber(value: number, locale: Locale): string {
   return new Intl.NumberFormat(INTL_LOCALE[locale]).format(value);
 }
 
-export function formatCurrency(value: number, currency: string, locale: Locale): string {
+export function formatCurrency(value: number, currency: string, locale: Locale, fractionDigits = 0): string {
   try {
     return new Intl.NumberFormat(INTL_LOCALE[locale], {
       style: 'currency',
       currency: currency || 'VND',
-      maximumFractionDigits: 0,
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits,
     }).format(value);
   } catch {
     return `${formatNumber(value, locale)} ${currency}`;
