@@ -500,8 +500,10 @@
       "createdAt": "Thời gian tạo",
       "expiresAt": "Hạn thanh toán",
       "actions": "Thao tác",
-      "sandbox": "Giao dịch thử",
-      "paypalSandbox": "PayPal Sandbox · Giao dịch thử",
+      "sandbox": "Sandbox",
+      "paypalSandbox": "PayPal Sandbox",
+      "paypalLive": "PayPal Live",
+      "needsReview": "Cần đối soát",
       "empty": "Không có giao dịch nào",
       "emptyDescription": "Không tìm thấy giao dịch thanh toán nào phù hợp với bộ lọc."
     },
@@ -519,6 +521,8 @@
       "completed": "Thành công",
       "expired": "Hết hạn",
       "failed": "Thất bại",
+      "cancelled": "Đã hủy",
+      "refunded": "Hoàn tiền",
       "unknown": "Không rõ"
     },
     "products": {

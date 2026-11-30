@@ -73,9 +73,21 @@ export function PaymentDataTable({ data, page, totalPages, onPageChange, onRecon
                 </TableCell>
                 <TableCell className="font-medium text-foreground">
                   {resolveProductName(order.productCode)}
-                  {order.testMode && (
+                  {order.testMode ? (
                     <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
                       {order.provider === 'PAYPAL' ? t('paypalSandbox') : t('sandbox')}
+                    </span>
+                  ) : order.provider === 'PAYPAL' ? (
+                    <span className="ml-2 rounded-full bg-sky-500/15 px-2 py-0.5 text-xs text-sky-700 dark:text-sky-300">
+                      {t('paypalLive')}
+                    </span>
+                  ) : null}
+                  {order.needsManualReview && (
+                    <span
+                      className="ml-2 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs text-amber-700 dark:text-amber-300"
+                      title={order.reviewNote ?? undefined}
+                    >
+                      {t('needsReview')}
                     </span>
                   )}
                 </TableCell>

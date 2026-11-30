@@ -55,10 +55,25 @@ describe('PaymentDataTable', () => {
     expect(onReconcile).toHaveBeenCalledWith(mockOrders[0]);
   });
 
-  it('labels PayPal test orders and formats USD minor units without changing VND', () => {
+  it('labels PayPal Live and Sandbox orders, USD minor units, and manual review alerts', () => {
     renderWithProviders(
       <PaymentDataTable
-        data={[mockOrders[0], { ...mockOrders[1], amount: 100, currency: 'USD', provider: 'PAYPAL', testMode: true }]}
+        data={[
+          mockOrders[0],
+          { ...mockOrders[1], amount: 100, currency: 'USD', provider: 'PAYPAL', testMode: true },
+          {
+            ...mockOrders[1],
+            id: 'p-3',
+            orderId: 'ord-live-3',
+            amount: 799,
+            currency: 'USD',
+            provider: 'PAYPAL',
+            testMode: false,
+            status: 'REFUNDED',
+            needsManualReview: true,
+            reviewNote: 'Full refund via PayPal',
+          },
+        ]}
         page={0}
         totalPages={1}
         onPageChange={vi.fn()}
@@ -67,7 +82,10 @@ describe('PaymentDataTable', () => {
     );
 
     expect(screen.getByText('PayPal Sandbox')).toBeInTheDocument();
+    expect(screen.getByText('PayPal Live')).toBeInTheDocument();
+    expect(screen.getByText('Needs review')).toBeInTheDocument();
     expect(screen.getByText('$1.00')).toBeInTheDocument();
+    expect(screen.getByText('$7.99')).toBeInTheDocument();
     expect(screen.getByText(/199,000/)).toBeInTheDocument();
   });
 

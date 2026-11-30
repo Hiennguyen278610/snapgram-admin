@@ -19,6 +19,8 @@ export const paymentOrderSchema = z.object({
   currency: z.string(),
   provider: z.string().optional(),
   testMode: z.boolean().optional(),
+  needsManualReview: z.boolean().optional(),
+  reviewNote: z.string().nullable().optional(),
   status: paymentStatusEnum,
   createdAt: z.string(),
   expiresAt: z.string().nullable().optional(),
