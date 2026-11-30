@@ -502,6 +502,8 @@
       "actions": "Actions",
       "sandbox": "Sandbox",
       "paypalSandbox": "PayPal Sandbox",
+      "paypalLive": "PayPal Live",
+      "needsReview": "Needs review",
       "empty": "No payment transactions found",
       "emptyDescription": "There are no payments matching the selected filter."
     },
@@ -519,6 +521,8 @@
       "completed": "Completed",
       "expired": "Expired",
       "failed": "Failed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
       "unknown": "Unknown"
     },
     "products": {
