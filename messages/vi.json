@@ -500,6 +500,8 @@
       "createdAt": "Thời gian tạo",
       "expiresAt": "Hạn thanh toán",
       "actions": "Thao tác",
+      "sandbox": "Giao dịch thử",
+      "paypalSandbox": "PayPal Sandbox · Giao dịch thử",
       "empty": "Không có giao dịch nào",
       "emptyDescription": "Không tìm thấy giao dịch thanh toán nào phù hợp với bộ lọc."
     },
@@ -528,7 +530,7 @@
     },
     "reconcileDialog": {
       "title": "Đối soát giao dịch",
-      "description": "Truy vấn trực tiếp cổng thanh toán (MoMo / VNPay) để đồng bộ trạng thái mới nhất cho đơn hàng {orderId}.",
+      "description": "Truy vấn cổng thanh toán để đồng bộ trạng thái mới nhất của đơn {orderId}. Thao tác này không xác nhận thu tiền qua PayPal.",
       "confirm": "Thực hiện đối soát"
     },
     "toast": {

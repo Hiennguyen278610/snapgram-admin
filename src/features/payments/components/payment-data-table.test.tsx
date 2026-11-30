@@ -55,6 +55,22 @@ describe('PaymentDataTable', () => {
     expect(onReconcile).toHaveBeenCalledWith(mockOrders[0]);
   });
 
+  it('labels PayPal test orders and formats USD minor units without changing VND', () => {
+    renderWithProviders(
+      <PaymentDataTable
+        data={[mockOrders[0], { ...mockOrders[1], amount: 100, currency: 'USD', provider: 'PAYPAL', testMode: true }]}
+        page={0}
+        totalPages={1}
+        onPageChange={vi.fn()}
+        onReconcile={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText('PayPal Sandbox')).toBeInTheDocument();
+    expect(screen.getByText('$1.00')).toBeInTheDocument();
+    expect(screen.getByText(/199,000/)).toBeInTheDocument();
+  });
+
   it('renders empty state when data is empty', () => {
     renderWithProviders(
       <PaymentDataTable

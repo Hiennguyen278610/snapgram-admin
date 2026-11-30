@@ -73,9 +73,16 @@ export function PaymentDataTable({ data, page, totalPages, onPageChange, onRecon
                 </TableCell>
                 <TableCell className="font-medium text-foreground">
                   {resolveProductName(order.productCode)}
+                  {order.testMode && (
+                    <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                      {order.provider === 'PAYPAL' ? t('paypalSandbox') : t('sandbox')}
+                    </span>
+                  )}
                 </TableCell>
                 <TableCell className="font-semibold text-foreground">
-                  {formatCurrency(order.amount, order.currency, locale)}
+                  {order.currency === 'USD'
+                    ? formatCurrency(order.amount / 100, order.currency, locale, 2)
+                    : formatCurrency(order.amount, order.currency, locale)}
                 </TableCell>
                 <TableCell>
                   <PaymentStatusBadge status={order.status} />

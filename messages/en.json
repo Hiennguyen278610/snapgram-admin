@@ -500,6 +500,8 @@
       "createdAt": "Created At",
       "expiresAt": "Expires At",
       "actions": "Actions",
+      "sandbox": "Sandbox",
+      "paypalSandbox": "PayPal Sandbox",
       "empty": "No payment transactions found",
       "emptyDescription": "There are no payments matching the selected filter."
     },
@@ -528,7 +530,7 @@
     },
     "reconcileDialog": {
       "title": "Reconcile Transaction",
-      "description": "Query payment provider directly (MoMo / VNPay) to sync the latest transaction status for order {orderId}.",
+      "description": "Query the payment provider to sync the latest transaction status for order {orderId}. This does not capture a PayPal payment.",
       "confirm": "Reconcile Now"
     },
     "toast": {
