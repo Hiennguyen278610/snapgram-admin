@@ -11,10 +11,13 @@ import {
 const SUPPORT_ENDPOINT = '/api/admin/support/tickets';
 
 export async function fetchSupportTickets(
-  filters: SupportTicketFilters = {}
+  filters: SupportTicketFilters = {},
+  signal?: AbortSignal
 ): Promise<PageSupportTicket> {
   const { data } = await apiClient.get(SUPPORT_ENDPOINT, {
+    signal,
     params: {
+      q: filters.q,
       status: filters.status,
       category: filters.category,
       priority: filters.priority,

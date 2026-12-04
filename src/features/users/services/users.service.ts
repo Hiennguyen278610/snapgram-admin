@@ -22,8 +22,12 @@ function invalidShape(label: string, data: unknown, issues: unknown): ApiError {
   };
 }
 
-export async function fetchUsers(filters: UserFilters = {}): Promise<PageAdminUser> {
+export async function fetchUsers(
+  filters: UserFilters = {},
+  signal?: AbortSignal
+): Promise<PageAdminUser> {
   const { data } = await apiClient.get(USERS_ENDPOINT, {
+    signal,
     params: {
       page: filters.page ?? 0,
       size: filters.size ?? 20,

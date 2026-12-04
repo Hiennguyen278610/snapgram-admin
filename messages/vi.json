@@ -79,6 +79,20 @@
       "role": "Vai trò"
     }
   },
+  "search": {
+    "hint": "Nhập ít nhất 2 ký tự để tìm kiếm.",
+    "results": "Kết quả tìm kiếm",
+    "loading": "Đang tìm kiếm…",
+    "empty": "Không tìm thấy kết quả.",
+    "error": "Không thể tải một số kết quả. Hãy thử tìm lại.",
+    "unavailable": "Bạn không có quyền tìm kiếm.",
+    "users": "Người dùng",
+    "posts": "Bài viết",
+    "tickets": "Ticket hỗ trợ",
+    "postPreview": "Xem bài viết",
+    "postWithoutCaption": "Bài viết không có chú thích",
+    "openMedia": "Mở tệp đính kèm"
+  },
   "dashboard": {
     "title": "Tổng quan",
     "description": "Tổng quan về người dùng, báo cáo và chỉ số hệ thống",

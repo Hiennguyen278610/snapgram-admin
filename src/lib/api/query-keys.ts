@@ -105,6 +105,7 @@ export type SupportTicketCategory =
 export type SupportTicketPriority = 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
 
 export interface SupportTicketFilters {
+  q?: string;
   status?: SupportTicketStatus;
   category?: SupportTicketCategory;
   priority?: SupportTicketPriority;

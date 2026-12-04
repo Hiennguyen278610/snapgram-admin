@@ -79,6 +79,20 @@
       "role": "Role"
     }
   },
+  "search": {
+    "hint": "Enter at least 2 characters to search.",
+    "results": "Search results",
+    "loading": "Searching…",
+    "empty": "No results found.",
+    "error": "Some search results could not be loaded. Try searching again.",
+    "unavailable": "You do not have access to search.",
+    "users": "Users",
+    "posts": "Posts",
+    "tickets": "Support tickets",
+    "postPreview": "Post preview",
+    "postWithoutCaption": "Post without a caption",
+    "openMedia": "Open attachment"
+  },
   "dashboard": {
     "title": "Dashboard",
     "description": "Overview of users, reports, and system metrics",
